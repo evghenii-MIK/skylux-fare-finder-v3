@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SkyLux Fare Finder</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="config.js"></script>
+  <script src="i18n.js"></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="nav">
+    <a class="brand" href="./" aria-label="SkyLux Fare Finder">
+      <span class="brand-mark" aria-hidden="true">✈</span>
+      <span>Sky<b>Lux</b></span>
+    </a>
+    <span class="nav-sub">Fare Finder · internal</span>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="en" class="on">EN</button>
+      <button type="button" data-lang="ru">RU</button>
+    </div>
+    <button class="ghost" id="settingsBtn" type="button" aria-expanded="false" aria-controls="settings" data-i18n="settings">Settings</button>
+  </header>
+
+  <section class="settings" id="settings" hidden>
+    <label><span data-i18n="apiKeyLabel">API key (kept in this tab only)</span>
+      <input id="apiKey" type="password" autocomplete="off" spellcheck="false" placeholder="X-API-Key">
+    </label>
+    <p class="hint" id="apiBaseHint"></p>
+  </section>
+
+  <main>
+    <h1 class="hero"><span data-i18n="heroA">Fares</span> <span class="accent" data-i18n="heroB">below direct</span></h1>
+    <p class="lead" data-i18n="lead">We compare the direct fare with ELR, fake return and open-jaw constructions. You fly only in the cabin you chose; every other segment is marked unused.</p>
+
+    <form class="search" id="searchForm" novalidate>
+      <div class="field">
+        <label for="origin" data-i18n="from">From</label>
+        <input id="origin" name="origin" maxlength="3" placeholder="DFW" autocomplete="off" required pattern="[A-Za-z]{3}">
+      </div>
+      <button type="button" class="swap" id="swapBtn" data-i18n-aria="swap" aria-label="Swap">⇄</button>
+      <div class="field">
+        <label for="destination" data-i18n="to">To</label>
+        <input id="destination" name="destination" maxlength="3" placeholder="CDG" autocomplete="off" required pattern="[A-Za-z]{3}">
+      </div>
+      <div class="field">
+        <label for="departDate" data-i18n="depart">Depart</label>
+        <input id="departDate" name="departDate" type="date" required>
+      </div>
+      <div class="field">
+        <label for="returnDate" data-i18n="return">Return</label>
+        <input id="returnDate" name="returnDate" type="date" data-i18n-title="returnHint" title="Optional: leave empty for one-way">
+      </div>
+      <div class="field">
+        <label for="cabin" data-i18n="cabin">Cabin</label>
+        <select id="cabin" name="cabin">
+          <option value="ECONOMY">Economy</option>
+          <option value="PREMIUM_ECONOMY">Premium</option>
+          <option value="BUSINESS" selected>Business</option>
+          <option value="FIRST">First</option>
+        </select>
+      </div>
+      <div class="field small">
+        <label for="adults" data-i18n="adults">Adults</label>
+        <input id="adults" name="adults" type="number" min="1" max="9" value="1" required>
+      </div>
+      <div class="field small">
+        <label for="children" data-i18n="children">Children</label>
+        <input id="children" name="children" type="number" min="0" max="8" value="0" required>
+      </div>
+      <button class="primary" id="submitBtn" type="submit" data-i18n="search">Find fares</button>
+      <p class="form-error" id="formError" role="alert" hidden></p>
+    </form>
+
+    <section class="progress" id="progress" hidden aria-live="polite">
+      <div class="progress-row">
+        <span id="progressText"></span>
+        <span id="progressTime" class="muted"></span>
+      </div>
+      <div class="bar"><i id="progressBar"></i></div>
+    </section>
+
+    <section class="error-box" id="errorBox" role="alert" hidden></section>
+
+    <section id="results" hidden>
+      <div class="risk-banner" id="globalRisk" role="alert" hidden>
+        <strong data-i18n="globalRiskTitle">Warning: complex routes.</strong>
+        <span data-i18n="globalRiskText">Some results use open-jaw or multi-city tickets with unused segments. They are cheaper, but the airline may cancel the ticket or charge a fare difference. Check the fare rules before buying.</span>
+      </div>
+
+      <div class="summary" id="summary"></div>
+
+      <div class="toolbar">
+        <div class="seg" role="group" data-i18n-aria="sortBy" aria-label="Sort by">
+          <button type="button" data-sort="savings" class="on" data-i18n="sortSavings">Savings</button>
+          <button type="button" data-sort="price" data-i18n="sortPrice">Price</button>
+          <button type="button" data-sort="risk" data-i18n="sortRisk">Risk</button>
+        </div>
+        <button type="button" class="ghost" id="exportBtn" data-i18n="exportCsv">Export CSV</button>
+      </div>
+
+      <div id="cards" class="cards"></div>
+      <details class="meta-errors" id="metaErrors" hidden>
+        <summary></summary>
+        <ul></ul>
+      </details>
+    </section>
+  </main>
+
+  <footer class="foot" data-i18n="footer">
+    Internal tool. Prices come from an official fare source; check the fare rules before buying.
+  </footer>
+
+  <template id="cardTpl">
+    <article class="card">
+      <div class="card-head">
+        <div class="tags"><span class="tag type"></span><span class="tag risk"></span></div>
+        <div class="price-box"><div class="price"></div><div class="save"></div></div>
+      </div>
+      <h3 class="route"></h3>
+      <p class="label muted"></p>
+      <div class="risk-banner card-risk" role="note" hidden>
+        <strong>Risk Warning.</strong>
+        <span class="card-risk-text"></span>
+      </div>
+      <ol class="slices"></ol>
+      <details class="reasons" hidden><summary></summary><ul></ul></details>
+    </article>
+  </template>
+</body>
+</html>

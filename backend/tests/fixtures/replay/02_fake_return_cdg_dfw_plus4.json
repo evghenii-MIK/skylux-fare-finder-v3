@@ -1,0 +1,113 @@
+{
+  "description": "MOCK: DFW→CDG Business + fake return CDG→DFW через 4 дня (economy, unused). Второй вариант нарушает Cabin Guard (flown в economy) и должен быть отброшен.",
+  "recordedDepartDate": "2026-12-27",
+  "match": {
+    "currency": "USD",
+    "legs": [
+      {
+        "origin": "DFW",
+        "destination": "CDG",
+        "role": "main",
+        "cabin": "BUSINESS",
+        "offsetDays": 0
+      },
+      {
+        "origin": "CDG",
+        "destination": "DFW",
+        "role": "fake_return",
+        "cabin": null,
+        "offsetDays": 4
+      }
+    ]
+  },
+  "options": [
+    {
+      "provider": "replay",
+      "price": "2474.09",
+      "currency": "USD",
+      "validatingCarrier": "AF",
+      "slices": [
+        {
+          "origin": "DFW",
+          "destination": "CDG",
+          "segments": [
+            {
+              "carrier": "AF",
+              "flightNumber": "21",
+              "origin": "DFW",
+              "destination": "CDG",
+              "departureAt": "2026-12-27T17:00:00",
+              "arrivalAt": "2026-12-28T09:00:00",
+              "cabin": "BUSINESS",
+              "bookingCode": "Z"
+            }
+          ],
+          "role": "main",
+          "unused": false
+        },
+        {
+          "origin": "CDG",
+          "destination": "DFW",
+          "segments": [
+            {
+              "carrier": "AF",
+              "flightNumber": "22",
+              "origin": "CDG",
+              "destination": "DFW",
+              "departureAt": "2026-12-31T10:15:00",
+              "arrivalAt": "2026-12-31T14:05:00",
+              "cabin": "ECONOMY",
+              "bookingCode": "V"
+            }
+          ],
+          "role": "fake_return",
+          "unused": true
+        }
+      ]
+    },
+    {
+      "provider": "replay",
+      "price": "990.00",
+      "currency": "USD",
+      "validatingCarrier": "AF",
+      "slices": [
+        {
+          "origin": "DFW",
+          "destination": "CDG",
+          "segments": [
+            {
+              "carrier": "AF",
+              "flightNumber": "23",
+              "origin": "DFW",
+              "destination": "CDG",
+              "departureAt": "2026-12-27T19:00:00",
+              "arrivalAt": "2026-12-28T11:00:00",
+              "cabin": "ECONOMY",
+              "bookingCode": "T"
+            }
+          ],
+          "role": "main",
+          "unused": false
+        },
+        {
+          "origin": "CDG",
+          "destination": "DFW",
+          "segments": [
+            {
+              "carrier": "AF",
+              "flightNumber": "22",
+              "origin": "CDG",
+              "destination": "DFW",
+              "departureAt": "2026-12-31T10:15:00",
+              "arrivalAt": "2026-12-31T14:05:00",
+              "cabin": "ECONOMY",
+              "bookingCode": "V"
+            }
+          ],
+          "role": "fake_return",
+          "unused": true
+        }
+      ]
+    }
+  ]
+}

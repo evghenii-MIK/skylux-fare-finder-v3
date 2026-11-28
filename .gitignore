@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+*.egg-info/
+build/
+dist/
+
+# Секреты и локальные настройки
+.env
+.env.*
+!.env.example
+
+# Netlify / IDE / OS
+.netlify/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

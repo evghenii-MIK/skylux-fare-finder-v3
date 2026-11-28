@@ -1,0 +1,69 @@
+{
+  "description": "MOCK: DFW→CDG Business + ELR CDG→LON через 2 дня (unused).",
+  "recordedDepartDate": "2026-12-27",
+  "match": {
+    "currency": "USD",
+    "legs": [
+      {
+        "origin": "DFW",
+        "destination": "CDG",
+        "role": "main",
+        "cabin": "BUSINESS",
+        "offsetDays": 0
+      },
+      {
+        "origin": "CDG",
+        "destination": "LON",
+        "role": "extra",
+        "cabin": null,
+        "offsetDays": 2
+      }
+    ]
+  },
+  "options": [
+    {
+      "provider": "replay",
+      "price": "3120.00",
+      "currency": "USD",
+      "validatingCarrier": "AF",
+      "slices": [
+        {
+          "origin": "DFW",
+          "destination": "CDG",
+          "segments": [
+            {
+              "carrier": "AF",
+              "flightNumber": "21",
+              "origin": "DFW",
+              "destination": "CDG",
+              "departureAt": "2026-12-27T17:00:00",
+              "arrivalAt": "2026-12-28T09:00:00",
+              "cabin": "BUSINESS",
+              "bookingCode": "Z"
+            }
+          ],
+          "role": "main",
+          "unused": false
+        },
+        {
+          "origin": "CDG",
+          "destination": "LHR",
+          "segments": [
+            {
+              "carrier": "AF",
+              "flightNumber": "1080",
+              "origin": "CDG",
+              "destination": "LHR",
+              "departureAt": "2026-12-29T08:00:00",
+              "arrivalAt": "2026-12-29T08:20:00",
+              "cabin": "ECONOMY",
+              "bookingCode": "L"
+            }
+          ],
+          "role": "extra",
+          "unused": true
+        }
+      ]
+    }
+  ]
+}

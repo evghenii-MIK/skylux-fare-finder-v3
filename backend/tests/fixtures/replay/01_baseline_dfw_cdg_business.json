@@ -1,0 +1,70 @@
+{
+  "description": "MOCK для local/test: прямой one-way DFW→CDG Business. Цены выдуманы, не для продакшена.",
+  "recordedDepartDate": "2026-12-27",
+  "match": {
+    "currency": "USD",
+    "legs": [
+      {
+        "origin": "DFW",
+        "destination": "CDG",
+        "role": "main",
+        "cabin": "BUSINESS",
+        "offsetDays": 0
+      }
+    ]
+  },
+  "options": [
+    {
+      "provider": "replay",
+      "price": "5638.50",
+      "currency": "USD",
+      "validatingCarrier": "AF",
+      "slices": [
+        {
+          "origin": "DFW",
+          "destination": "CDG",
+          "segments": [
+            {
+              "carrier": "AF",
+              "flightNumber": "21",
+              "origin": "DFW",
+              "destination": "CDG",
+              "departureAt": "2026-12-27T17:00:00",
+              "arrivalAt": "2026-12-28T09:00:00",
+              "cabin": "BUSINESS",
+              "bookingCode": "Z"
+            }
+          ],
+          "role": "main",
+          "unused": false
+        }
+      ]
+    },
+    {
+      "provider": "replay",
+      "price": "6120.00",
+      "currency": "USD",
+      "validatingCarrier": "AA",
+      "slices": [
+        {
+          "origin": "DFW",
+          "destination": "CDG",
+          "segments": [
+            {
+              "carrier": "AA",
+              "flightNumber": "44",
+              "origin": "DFW",
+              "destination": "CDG",
+              "departureAt": "2026-12-27T15:40:00",
+              "arrivalAt": "2026-12-28T07:30:00",
+              "cabin": "BUSINESS",
+              "bookingCode": "J"
+            }
+          ],
+          "role": "main",
+          "unused": false
+        }
+      ]
+    }
+  ]
+}

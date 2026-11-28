@@ -1,0 +1,34 @@
+{
+  "description": "MOCK: записанная ошибка источника (503) для комбо ELR CDG→DXB + fake return DXB→DFW. Проверяет, что ошибка попадает в meta.errors, а не превращается в пустой успех.",
+  "recordedDepartDate": "2026-12-27",
+  "match": {
+    "currency": "USD",
+    "legs": [
+      {
+        "origin": "DFW",
+        "destination": "CDG",
+        "role": "main",
+        "cabin": "BUSINESS",
+        "offsetDays": 0
+      },
+      {
+        "origin": "CDG",
+        "destination": "DXB",
+        "role": "extra",
+        "cabin": null,
+        "offsetDays": 2
+      },
+      {
+        "origin": "DXB",
+        "destination": "DFW",
+        "role": "fake_return",
+        "cabin": null,
+        "offsetDays": 20
+      }
+    ]
+  },
+  "error": {
+    "status": 503,
+    "message": "recorded: service unavailable"
+  }
+}

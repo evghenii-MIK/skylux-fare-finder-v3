@@ -1,0 +1,28 @@
+# Render Blueprint: бэкенд SkyLux. Секреты (sync: false) задаются в панели Render.
+services:
+  - type: web
+    name: skylux-fare-finder-api
+    runtime: python
+    rootDir: backend
+    plan: starter
+    numInstances: 1            # фоновые задачи хранятся в памяти процесса
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn server:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.8"
+      - key: ENVIRONMENT
+        value: production
+      - key: SKYLUX_PROVIDER
+        value: amadeus
+      - key: SKYLUX_CORS_ORIGINS
+        sync: false            # https://<site>.netlify.app
+      - key: SKYLUX_API_KEY
+        sync: false
+      - key: SKYLUX_AMADEUS_BASE_URL
+        value: https://test.api.amadeus.com
+      - key: SKYLUX_AMADEUS_CLIENT_ID
+        sync: false
+      - key: SKYLUX_AMADEUS_CLIENT_SECRET
+        sync: false
