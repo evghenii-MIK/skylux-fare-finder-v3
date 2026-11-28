@@ -48,10 +48,12 @@ def build_provider(settings: Settings, client: httpx.AsyncClient) -> FareProvide
             ),
         )
     elif name == "replay":
-        # Только local/test: в остальных окружениях конструктор бросает ProviderConfigError.
-        provider = ReplayProvider(settings.replay_dir, env=settings.env)
-    else:
-        raise ProviderConfigError(f"неизвестный провайдер: {settings.provider!r}")
+    provider = ReplayProvider(settings.replay_dir, env=settings.env)
+elif name == "matrix":
+    from app.providers.matrix import MatrixProvider
+    provider = MatrixProvider(env=settings.env)
+else:
+    raise ProviderConfigError(f"неизвестный провайдер: {settings.provider!r}")
 
     if settings.cache_ttl_sec > 0:
         provider = CachedFareProvider(provider, settings.cache_ttl_sec)
