@@ -30,7 +30,8 @@ class Settings(BaseSettings):
     # В prod обязателен (проверяется при старте).
     api_key: SecretStr | None = None
 
-    # Провайдер тарифов: "amadeus" (официальный API, по умолчанию) или "replay" (только local/test).
+   # Провайдер тарифов: "amadeus" (официальный API, по умолчанию), 
+   # "replay" (только local/test) или "matrix" (только local/test, требует itamx).
     provider: str = "amadeus"
     replay_dir: str = "tests/fixtures/replay"
     amadeus_base_url: str = "https://test.api.amadeus.com"
